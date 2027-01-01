@@ -224,7 +224,7 @@
                 <article class="show flip matrix reveal">
                     <div class="show-text">
                         <h3>Random Matrix</h3>
-                        <p>A tapping game built with MVVM, where a repository holds the rules and StateFlow drives the screen. Turn every box green, then blue, then yellow.</p>
+                        <p>A tapping game built with MVVM, where a repository holds the rules and StateFlow drives the screen. Turn every box green, then blue, then yellow. A separate screen loads a public API directory with Retrofit.</p>
                         <ul class="tags"><li>Kotlin</li><li>MVVM</li><li>StateFlow</li><li>Retrofit</li></ul>
                         <a class="more" href="https://github.com/theankitparmar/RandomMatrix" target="_blank" rel="noopener noreferrer">Random Matrix on GitHub</a>
                     </div>
@@ -242,85 +242,41 @@
                         <p class="note " aria-hidden="true">catch the red one<svg class="arrow" viewBox="0 0 60 50" aria-hidden="true"><path d="M6 6c4 22 20 34 46 34M41 31l12 9-12 8"/></svg></p>
                     </div>
                 </article>
-            </div>
 
-            <div class="earlier-band">
-                <div class="wrap peek-row" aria-hidden="true">
-                    <p class="note">psst, there’s more</p>
-                    <div class="peek scene">
-                        <svg viewBox="105 80 1050 802">
-                            <clipPath id="behind-edge"><path d="M0-100H1264V882H0z"/></clipPath>
-                            <g clip-path="url(#behind-edge)"><g class="rise"><image href="img/avatar-peek-body.webp" x="230" y="560" width="760" height="324"/><g class="peek-head"><image href="img/avatar-peek-head.webp" x="390" y="80" width="560" height="630"/><g class="lids"><ellipse cx="573" cy="455" rx="51" ry="42" fill="#f0b185"/><path d="M529 465q44 26 88 0"/><ellipse cx="747" cy="471" rx="51" ry="42" fill="#fac194"/><path d="M703 481q44 26 88 0"/></g></g></g></g>
-                            <image href="img/avatar-peek-hands.webp" x="105" y="805" width="1050" height="165"/>
-                        </svg>
+                <article class="show clock reveal">
+                    <div class="show-text">
+                        <h3>Clock</h3>
+                        <p>An analog and digital clock for the browser, written in plain JavaScript. It switches to any time zone, tells you how far ahead or behind it is, and remembers your settings.</p>
+                        <ul class="tags"><li>JavaScript</li><li>HTML and CSS</li><li>SVG</li><li>Node tests</li></ul>
+                        <a class="more" href="https://github.com/theankitparmar/Clock" target="_blank" rel="noopener noreferrer">Clock on GitHub</a>
                     </div>
-                </div>
-                <div class="wrap">
-                    <h3 class="subtitle">Earlier work</h3>
-                    <ul class="earlier">
-                        <li class="app craft reveal">
-                            <div class="app-stage">
-                                <div class="phone mini" role="group" aria-label="HR Handicraft demo">
-                                    <div class="bar" aria-hidden="true"><span>9:41</span><i></i><span>5G</span></div>
-                                    <div class="screen">
-                                        <p class="top">HR Handicraft</p>
-                                        <div class="tiles">
-                                        <button type="button" style="--n:0"><i class="hoop" aria-hidden="true"></i>Daisy</button>
-                                        <button type="button" style="--n:1"><i class="hoop" aria-hidden="true"></i>Berry</button>
-                                        <button type="button" style="--n:2"><i class="hoop" aria-hidden="true"></i>Hydrangea</button>
-                                        <button type="button" style="--n:3"><i class="hoop" aria-hidden="true"></i>Sunflower</button>
-                                        </div>
-                                        <div class="detail" hidden>
-                                            <i class="hoop" aria-hidden="true"></i>
-                                            <p class="detail-name" tabindex="-1"></p>
-                                            <p class="detail-kind">Embroidery hoop</p>
-                                            <button class="back" type="button">Back to designs</button>
-                                        </div>
-                                    </div>
+                    <div class="stage">
+                        <div class="phone" role="group" aria-label="Clock demo">
+                            <div class="bar" aria-hidden="true"><span>9:41</span><i></i><span>5G</span></div>
+                            <div class="screen">
+                                <svg class="dial" viewBox="0 0 200 200" role="img" aria-label="Analog clock">
+                                    <circle class="face" cx="100" cy="100" r="97"/>
+                                    <path class="ticks" d="M100 18L100 11M141 29L144.5 22.9M171 59L177.1 55.5M182 100L189 100M171 141L177.1 144.5M141 171L144.5 177.1M100 182L100 189M59 171L55.5 177.1M29 141L22.9 144.5M18 100L11 100M29 59L22.9 55.5M59 29L55.5 22.9"/>
+                                    <path class="hour" d="M100 100V58"/>
+                                    <path class="minute" d="M100 100V34"/>
+                                    <path class="second" d="M100 116V24"/>
+                                    <circle class="cap" cx="100" cy="100" r="5"/>
+                                </svg>
+                                <p class="digital"></p>
+                                <p class="offset" role="status"></p>
+                                <div class="zones" role="group" aria-label="Time zone">
+                                    <button type="button" data-zone="" aria-pressed="true">Your time</button>
+                                    <button type="button" data-zone="Asia/Tokyo" aria-pressed="false">Tokyo</button>
+                                    <button type="button" data-zone="Europe/London" aria-pressed="false">London</button>
+                                    <button type="button" data-zone="America/New_York" aria-pressed="false">New York</button>
                                 </div>
                             </div>
-                            <h4>HR Handicraft</h4>
-                            <p>An e-commerce app with detailed product flows and Firebase. Tap a design to open it.</p>
-                            <ul class="tags"><li>E-commerce</li><li>Firebase</li></ul>
-                        </li>
-                        <li class="app shop reveal">
-                            <div class="app-stage">
-                                <div class="phone mini" role="group" aria-label="KSC E-Shop demo">
-                                    <div class="bar" aria-hidden="true"><span>9:41</span><i></i><span>5G</span></div>
-                                    <div class="screen">
-                                        <p class="top"><img src="img/ksc-icon.webp" width="96" height="96" loading="lazy" alt="">KSC E-Shop</p>
-                                        <ul class="goods">
-                                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2M4 14h3v6H5a1 1 0 0 1-1-1zM20 14h-3v6h2a1 1 0 0 0 1-1z"/></svg><span>Headphones</span><button type="button" aria-pressed="false" aria-label="Headphones in cart">Add</button></li>
-                                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4 3 7l2 4 2-1v10h10V10l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg><span>T-shirt</span><button type="button" aria-pressed="false" aria-label="T-shirt in cart">Add</button></li>
-                                        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h11v11a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM16 9h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2"/></svg><span>Mug</span><button type="button" aria-pressed="false" aria-label="Mug in cart">Add</button></li>
-                                        </ul>
-                                        <p class="cart" role="status">Cart is empty</p>
-                                        <button class="reload" type="button">Load again</button>
-                                    </div>
-                                </div>
-                            </div>
-                            <h4>KSC E-Shop</h4>
-                            <p>A shopping app connected to REST APIs. Watch the products load, then fill the cart.</p>
-                            <ul class="tags"><li>E-commerce</li><li>REST APIs</li></ul>
-                        </li>
-                        <li class="app ttt reveal">
-                            <div class="app-stage">
-                                <div class="phone mini" role="group" aria-label="Tic Tac Toe demo">
-                                    <div class="bar" aria-hidden="true"><span>9:41</span><i></i><span>5G</span></div>
-                                    <div class="screen">
-                                        <p class="top">Tic Tac Toe</p>
-                                        <div class="board" role="group" aria-label="Tic Tac Toe board"></div>
-                                        <p class="turn" role="status">You are X. Your move.</p>
-                                        <button class="again" type="button">New game</button>
-                                    </div>
-                                </div>
-                            </div>
-                            <h4>Tic Tac Toe</h4>
-                            <p>A logic game with custom UI and state management. Can you beat the phone?</p>
-                            <ul class="tags"><li>Custom UI</li><li>State management</li></ul>
-                        </li>
-                    </ul>
-                </div>
+                        </div>
+                        <p class="chip c1">Any time zone</p>
+                        <p class="chip c2">No dependencies</p>
+                        <p class="note " aria-hidden="true">it’s the real time<svg class="arrow" viewBox="0 0 60 50" aria-hidden="true"><path d="M6 6c4 22 20 34 46 34M41 31l12 9-12 8"/></svg></p>
+                    </div>
+                </article>
             </div>
         </section>
 
@@ -451,7 +407,7 @@
 
     <footer class="footer">
         <div class="wrap footer-row">
-            <p>&copy; 2026 Ankit Parmar</p>
+            <p>&copy; 2027 Ankit Parmar</p>
             <nav aria-label="Footer">
                 <a href="#portfolio">Projects</a>
                 <a href="#about">About</a>

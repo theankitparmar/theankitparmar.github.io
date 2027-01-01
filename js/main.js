@@ -227,130 +227,62 @@ async function onBoxClick(box) {
 }
 highlightNext();
 
-/* ---------- HR Handicraft demo: list to detail and back ---------- */
-const tiles = $('.tiles');
-const detail = $('.detail');
-let openedTile;
+/* ---------- Clock demo: same hand angles and offset wording as the repo's time.js ---------- */
+const dial = $('.dial');
+const digital = $('.digital');
+const offset = $('.offset');
+const zoneButtons = $$('.zones button');
+const turned = { hour: 0, minute: 0, second: 0 };
+let zone;
+let clockTimer;
 
-tiles.addEventListener('click', event => {
-    openedTile = event.target.closest('button');
-    if (!openedTile) return;
-    $('.hoop', detail).style.setProperty('--n', openedTile.style.getPropertyValue('--n'));
-    $('.detail-name').textContent = openedTile.textContent;
-    tiles.hidden = true;
-    detail.hidden = false;
-    $('.detail-name').focus({ preventScroll: true });
-});
-$('.back').addEventListener('click', () => {
-    detail.hidden = true;
-    tiles.hidden = false;
-    openedTile.focus({ preventScroll: true });
-});
-
-/* ---------- KSC E-Shop demo: loading state, then a cart (no real request is made) ---------- */
-const goods = $('.goods');
-const cart = $('.cart');
-const reload = $('.reload');
-const addButtons = $$('button', goods);
-
-function setInCart(button, on) {
-    button.setAttribute('aria-pressed', on);
-    button.textContent = on ? 'Added' : 'Add';
+function wallClock(date, timeZone) {
+    const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric',
+        hour: 'numeric', minute: 'numeric', second: 'numeric'
+    }).formatToParts(date);
+    return Object.fromEntries(parts.map(part => [part.type, Number(part.value)]));
 }
 
-async function loadGoods() {
-    reload.disabled = true;
-    goods.classList.add('loading');
-    cart.textContent = 'Loading products…';
-    addButtons.forEach(button => setInCart(button, false));
-    await pause(1500);
-    goods.classList.remove('loading');
-    cart.textContent = 'Cart is empty';
-    reload.disabled = false;
+function describeOffset(date) {
+    const asUtc = t => Date.UTC(t.year, t.month - 1, t.day, t.hour, t.minute, t.second);
+    const ahead = Math.round((asUtc(wallClock(date, zone)) - asUtc(wallClock(date))) / 60000);
+    if (!ahead) return 'Same time as you';
+    const hours = Math.floor(Math.abs(ahead) / 60);
+    const minutes = Math.abs(ahead) % 60;
+    return `${[hours && `${hours} hr`, minutes && `${minutes} min`].filter(Boolean).join(' ')} ${ahead > 0 ? 'ahead of' : 'behind'} you`;
 }
 
-addButtons.forEach(button => button.addEventListener('click', () => {
-    setInCart(button, button.getAttribute('aria-pressed') !== 'true');
-    const count = addButtons.filter(b => b.getAttribute('aria-pressed') === 'true').length;
-    cart.textContent = count ? `${count} ${count === 1 ? 'item' : 'items'} in cart` : 'Cart is empty';
+function tick() {
+    clearTimeout(clockTimer);
+    const now = new Date();
+    const { hour, minute, second } = wallClock(now, zone);
+    const angles = { hour: hour % 12 * 30 + minute / 2, minute: minute * 6 + second / 10, second: second * 6 };
+    for (const [name, angle] of Object.entries(angles)) {
+        // Turn the short way round, so the second hand never spins back at 12
+        turned[name] += ((angle - turned[name]) % 360 + 540) % 360 - 180;
+        $(`.${name}`, dial).style.transform = `rotate(${turned[name]}deg)`;
+    }
+    const [hh, mm, ss] = [hour, minute, second].map(n => String(n).padStart(2, '0'));
+    digital.textContent = `${hh}:${mm}:${ss}`;
+    dial.setAttribute('aria-label', `Analog clock showing ${hh}:${mm}`);
+    // Only on change, so screen readers are not interrupted every second
+    const text = zone ? describeOffset(now) : 'Your time zone';
+    if (offset.textContent !== text) offset.textContent = text;
+    clockTimer = setTimeout(tick, 1000 - Date.now() % 1000);
+}
+
+zoneButtons.forEach(button => button.addEventListener('click', () => {
+    zone = button.dataset.zone || undefined;
+    zoneButtons.forEach(b => b.setAttribute('aria-pressed', b === button));
+    tick();
 }));
-reload.addEventListener('click', loadGoods);
-new IntersectionObserver((entries, observer) => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    observer.disconnect();
-    loadGoods();
-}, { threshold: .6 }).observe(goods);
-
-/* ---------- Tic Tac Toe demo: you are X, the phone is O ---------- */
-const board = $('.board');
-const turn = $('.turn');
-const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
-const MARKS = { X: 'M5 5 19 19M19 5 5 19', O: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16' };
-let marks;
-let playing;
-let round = 0;
-
-const cells = Array.from({ length: 9 }, (_, i) => {
-    const cell = document.createElement('button');
-    cell.type = 'button';
-    cell.addEventListener('click', () => play(i));
-    board.append(cell);
-    return cell;
-});
-
-function mark(i, player) {
-    marks[i] = player;
-    cells[i].dataset.mark = player;
-    cells[i].innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${MARKS[player]}"/></svg>`;
-    cells[i].setAttribute('aria-label', `Square ${i + 1}, ${player}`);
-}
-
-// Ends the round if the last move won it or filled the board
-function finished(player) {
-    const line = LINES.find(l => l.every(i => marks[i] === player));
-    if (!line && marks.includes('')) return false;
-    playing = false;
-    line?.forEach(i => cells[i].classList.add('won'));
-    turn.textContent = !line ? 'A draw. Try again?' : player === 'X' ? 'You win!' : 'The phone wins.';
-    return true;
-}
-
-// Win if possible, block if needed, otherwise pick any free square: beatable on purpose
-function phoneMove() {
-    const free = marks.flatMap((m, i) => m ? [] : i);
-    const completes = player => free.find(i => LINES.some(l => l.includes(i) && l.every(n => n === i || marks[n] === player)));
-    return completes('O') ?? completes('X') ?? free[Math.floor(Math.random() * free.length)];
-}
-
-async function play(i) {
-    if (!playing || marks[i]) return;
-    mark(i, 'X');
-    if (finished('X')) return;
-    playing = false;
-    turn.textContent = 'The phone is thinking…';
-    const thisRound = round;
-    await pause(550);
-    if (thisRound !== round) return;
-    mark(phoneMove(), 'O');
-    if (finished('O')) return;
-    playing = true;
-    turn.textContent = 'Your move.';
-}
-
-function newGame() {
-    round++;
-    marks = Array(9).fill('');
-    playing = true;
-    cells.forEach((cell, i) => {
-        cell.className = '';
-        delete cell.dataset.mark;
-        cell.replaceChildren();
-        cell.setAttribute('aria-label', `Square ${i + 1}, empty`);
-    });
-    turn.textContent = 'You are X. Your move.';
-}
-$('.again').addEventListener('click', newGame);
-newGame();
+tick();
+// Keeps ticking only while it is on screen
+new IntersectionObserver(entries => {
+    if (entries.at(-1).isIntersecting) tick();
+    else clearTimeout(clockTimer);
+}).observe(dial);
 
 /* ---------- Contact form ---------- */
 const form = $('#contact-form');
